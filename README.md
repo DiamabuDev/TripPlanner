@@ -1,206 +1,208 @@
-# TripPlanner - Aplicación de Planificación de Viajes
+# TripPlanner – Travel Planning Application
 
-Una aplicación moderna de iOS para planificar y gestionar viajes, construida con SwiftUI y arquitectura MVVM.
+A modern iOS application for planning and managing trips, built with SwiftUI and the MVVM architecture.
 
-## Características Principales
+## Key Features
 
-### Gestión de Viajes
-- Crear, editar y eliminar viajes
-- Organizar viajes por días con actividades detalladas
-- Seguimiento de presupuesto en tiempo real
-- Guardar imágenes de viaje
+### Trip Management
 
-### Planificación de Actividades
-- Agregar actividades con horarios y ubicaciones
-- Categorías personalizadas (Alojamiento, Comida, Transporte, Turismo, etc.)
-- Sistema de completado de tareas
-- Búsqueda de ubicaciones integrada
+* Create, edit, and delete trips
+* Organize trips by days with detailed activities
+* Real-time budget tracking
+* Save trip photos
 
-### Integración con MapKit
-- Visualización de todas las actividades en un mapa interactivo
-- Rutas entre ubicaciones
-- Anotaciones personalizadas por categoría
-- Vista 3D realista
+### Activity Planning
 
-### Gestión de Documentos
-- Almacenar documentos importantes del viaje (pasaportes, boletos, reservaciones)
-- Categorización de documentos
-- Vista previa de documentos
-- Importación de PDFs e imágenes
+* Add activities with schedules and locations
+* Custom categories (Lodging, Food, Transport, Sightseeing, etc.)
+* Task completion system
+* Integrated location search
 
-### Sincronización con CloudKit
-- Respaldo automático en iCloud
-- Sincronización entre dispositivos
-- Gestión de cuenta de iCloud
+### MapKit Integration
 
-### Exportación a PDF
-- Generación de itinerarios profesionales
-- Diseño atractivo con información completa
-- Compartir directamente desde la app
+* View all activities on an interactive map
+* Routes between locations
+* Category-based custom annotations
+* Realistic 3D view
 
-## Arquitectura
+### Document Management
 
-### MVVM (Model-View-ViewModel)
-La aplicación sigue el patrón MVVM para una separación clara de responsabilidades:
+* Store important travel documents (passports, tickets, reservations)
+* Document categorization
+* Document previews
+* PDF and image importing
+
+### CloudKit Sync
+
+* Automatic iCloud backup
+* Cross-device synchronization
+* iCloud account management
+
+### PDF Export
+
+* Create professional itineraries
+* Beautiful multi-page design with complete details
+* Share directly from the app
+
+## Architecture
+
+### MVVM (Model–View–ViewModel)
+
+The app follows the MVVM pattern for a clear separation of responsibilities:
 
 ```
 Models/
-├── Trip.swift           # Modelo principal de viaje
-├── TripDay.swift        # Modelo de día del viaje
-├── Activity.swift       # Modelo de actividad
-└── TripDocument.swift   # Modelo de documento
+├── Trip.swift           # Trip main model
+├── TripDay.swift        # Trip day model
+├── Activity.swift       # Activity model
+└── TripDocument.swift   # Document model
 
 ViewModels/
-├── TripListViewModel.swift      # Lógica de lista de viajes
-└── TripDetailViewModel.swift    # Lógica de detalles del viaje
+├── TripListViewModel.swift      # Trip list logic
+└── TripDetailViewModel.swift    # Trip detail logic
 
 Views/
-├── TripListView.swift           # Vista principal de lista
-├── TripDetailView.swift         # Vista de detalles
-├── AddEditTripView.swift        # Vista de crear/editar
-├── DayDetailView.swift          # Vista de día
-├── AddActivityView.swift        # Vista de actividad
-├── TripMapView.swift            # Vista de mapa
-└── DocumentsView.swift          # Vista de documentos
+├── TripListView.swift           # Main list view
+├── TripDetailView.swift         # Detail view
+├── AddEditTripView.swift        # Create/Edit trip view
+├── DayDetailView.swift          # Trip day view
+├── AddActivityView.swift        # Activity view
+├── TripMapView.swift            # Map view
+└── DocumentsView.swift          # Documents view
 
 Services/
-├── CloudKitManager.swift        # Gestión de CloudKit
-└── PDFExportService.swift       # Generación de PDFs
+├── CloudKitManager.swift        # CloudKit management
+└── PDFExportService.swift       # PDF generation
 ```
 
-## Requisitos
+## Requirements
 
-- iOS 17.0+
-- Xcode 15.0+
-- Swift 5.9+
-- Cuenta de Apple Developer (para CloudKit)
+* iOS 17.0+
+* Xcode 15.0+
+* Swift 5.9+
+* Apple Developer account (for CloudKit)
 
-## Configuración
+## Setup
 
-### 1. Clonar el proyecto
+### 1. Clone the project
+
 ```bash
 cd /Users/dianamaldonado/Documents/projects/TripPlanner
 ```
 
-### 2. Configurar CloudKit
+### 2. Configure CloudKit
 
-1. Abre el proyecto en Xcode
-2. Ve a "Signing & Capabilities"
-3. Habilita "iCloud"
-4. Selecciona "CloudKit"
-5. Crea un contenedor de CloudKit o usa el predeterminado
+1. Open the project in Xcode
+2. Go to **Signing & Capabilities**
+3. Enable **iCloud**
+4. Select **CloudKit**
+5. Create a CloudKit container or use the default one
 
-### 3. Configurar Capacidades
+### 3. Configure Capabilities
 
-Asegúrate de que las siguientes capacidades estén habilitadas:
-- iCloud (CloudKit)
-- Maps
-- Location Services (opcional, para ubicación del usuario)
+Make sure the following capabilities are enabled:
 
-### 4. Ejecutar Tests
+* iCloud (CloudKit)
+* Maps
+* Location Services (optional, for user location)
+
+### 4. Run Tests
 
 ```bash
-# Desde la terminal
+# From terminal
 xcodebuild test -scheme TripPlanner -destination 'platform=iOS Simulator,name=iPhone 15'
 
-# O desde Xcode
+# Or from Xcode
 Cmd + U
 ```
 
 ## Testing
 
-La aplicación incluye pruebas unitarias completas para:
+The app includes complete unit tests for:
 
-- ✅ Modelos de datos (Trip, Activity, TripDay, Document)
-- ✅ Cálculos de presupuesto
-- ✅ Lógica de ViewModels
-- ✅ Filtrado y búsqueda
-- ✅ Gestión de estado
+* Data models (Trip, Activity, TripDay, Document)
+* Budget calculations
+* ViewModel logic
+* Filtering and search
+* State management
 
-Cobertura de tests: 25+ casos de prueba
+Test coverage: 25+ test cases
 
-## Características Técnicas
+## Technical Features
 
 ### CloudKit
-- Almacenamiento en la nube privada
-- Sincronización automática
-- Gestión de assets (imágenes)
-- Conversión bidireccional CKRecord ↔ Swift Models
+
+* Private cloud storage
+* Automatic syncing
+* Asset management (images)
+* Bidirectional CKRecord ↔ Swift model conversion
 
 ### MapKit
-- Anotaciones personalizadas
-- Rutas entre ubicaciones
-- Cálculo automático de regiones
-- Búsqueda de ubicaciones con MKLocalSearch
+
+* Custom annotations
+* Routes between locations
+* Automatic region calculation
+* Location search with MKLocalSearch
 
 ### PDF Export
-- Generación con UIGraphicsPDFRenderer
-- Diseño profesional multi-página
-- Información completa del itinerario
-- Compartir con UIActivityViewController
+
+* Built with `UIGraphicsPDFRenderer`
+* Professional multi-page layout
+* Full itinerary information
+* Share via `UIActivityViewController`
 
 ### SwiftUI
-- Navegación moderna con NavigationStack
-- Animaciones fluidas
-- Búsqueda integrada
-- PhotosPicker para imágenes
-- FileImporter para documentos
 
-## Uso
+* Modern navigation with NavigationStack
+* Smooth animations
+* Integrated search
+* PhotosPicker for images
+* FileImporter for documents
 
-### Crear un Viaje
-1. Toca el botón "+" en la pantalla principal
-2. Completa la información del viaje
-3. Opcionalmente agrega una imagen
-4. Guarda el viaje
+## Usage
 
-### Agregar Días y Actividades
-1. Abre los detalles del viaje
-2. Toca "Agregar Día"
-3. Dentro de cada día, agrega actividades
-4. Completa horarios, ubicaciones y costos
+### Create a Trip
 
-### Ver en Mapa
-1. Desde los detalles del viaje, toca "Ver Mapa"
-2. Visualiza todas las actividades con ubicación
-3. Activa/desactiva las rutas con el botón superior
+1. Tap the "+" button on the main screen
+2. Fill out the trip information
+3. Optionally add a photo
+4. Save the trip
 
-### Exportar PDF
-1. Abre los detalles del viaje
-2. Toca el menú (tres puntos)
-3. Selecciona "Exportar PDF"
-4. Comparte el PDF generado
+### Add Days and Activities
 
-## Mejoras Futuras
+1. Open the trip details
+2. Tap **Add Day**
+3. Inside each day, add activities
+4. Fill in schedule, location, and cost
 
-- [ ] Widget de iOS para próximos viajes
-- [ ] Integración con Weather API
-- [ ] Compartir viajes con otros usuarios
-- [ ] Modo offline completo
-- [ ] Apple Watch app
-- [ ] Integración con Calendar
-- [ ] Recordatorios de actividades
-- [ ] Galería de fotos del viaje
+### View on Map
 
-## Autora
+1. From the trip details, tap **View Map**
+2. See all activities with their locations
+3. Toggle routes using the top button
 
-Diana Maldonado - iOS Developer
+### Export PDF
 
-## Licencia
+1. Open the trip details
+2. Tap the menu (three dots)
+3. Select **Export PDF**
+4. Share the generated PDF
 
-Este proyecto es privado y con fines de portafolio.
+## Future Improvements
 
----
+* [ ] iOS widget for upcoming trips
+* [ ] Weather API integration
+* [ ] Share trips with other users
+* [ ] Full offline mode
+* [ ] Apple Watch app
+* [ ] Calendar integration
+* [ ] Activity reminders
+* [ ] Trip photo gallery
 
-## Notas para Portafolio
+## License
 
-Este proyecto demuestra:
+This project is open source and available for personal and educational use.
 
-✨ **Arquitectura MVVM** - Separación clara de responsabilidades
-✨ **Testing** - Pruebas unitarias completas
-✨ **CloudKit** - Sincronización en la nube
-✨ **MapKit** - Integración de mapas y ubicaciones
-✨ **PDF Generation** - Exportación de documentos
-✨ **Modern SwiftUI** - Navegación, búsqueda, y UI moderna
-✨ **File Management** - Gestión de documentos e imágenes
-✨ **Data Modeling** - Relaciones complejas entre modelos
+## Author
+
+Diana Maldonado
